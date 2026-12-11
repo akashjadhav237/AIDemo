@@ -1,0 +1,73 @@
+﻿@page "/weather"
+@inject HttpClient Http
+
+<PageTitle>Weather</PageTitle>
+
+<h1>Weather</h1>
+
+<p>This component demonstrates showing data.</p>
+
+@if (isLoading)
+{
+    <p>
+        <em>Loading...</em>
+    </p>
+}
+else if (errorMessage is not null)
+{
+    <p class="text-danger" role="alert">@errorMessage</p>
+}
+else if (forecasts is not null)
+{
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Date</th>
+            <th aria-label="Temperature in Celsius">Temp. (C)</th>
+            <th aria-label="Temperature in Fahrenheit">Temp. (F)</th>
+            <th>Summary</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var forecast in forecasts)
+        {
+            <tr>
+                <td>@forecast.Date.ToShortDateString()</td>
+                <td>@forecast.TemperatureC</td>
+                <td>@forecast.TemperatureF</td>
+                <td>@forecast.Summary</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+@code {
+    private WeatherForecast[]? forecasts;
+    private bool isLoading = true;
+    private string? errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            forecasts = await Http.GetFromJsonAsync<WeatherForecast[]>("/api/weatherforecast");
+            if (forecasts is null)
+            {
+                errorMessage = "Unable to load weather forecasts.";
+            }
+        }
+        catch (HttpRequestException)
+        {
+            errorMessage = "Unable to load weather forecasts. Please try again later.";
+        }
+        catch (JsonException)
+        {
+            errorMessage = "Unable to load weather forecasts. Please try again later.";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+}

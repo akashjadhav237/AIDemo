@@ -1,0 +1,354 @@
+@page "/"
+@page "/v2/chat"
+@implements IDisposable
+@using Shared.Contracts
+@using Markdig
+@using ChatRequest = AIApp.Shared.Contracts.ChatRequest
+@inject ChatApiClient ChatApi
+@inject IJSRuntime JS
+
+<PageTitle>New conversation | AI Studio</PageTitle>
+
+<div class="chat-view">
+    <header class="chat-topbar">
+        <div class="model-heading">
+            <span class="topbar-eyebrow">ASSISTANT</span>
+            <div class="model-name">
+                <span class="model-status" aria-hidden="true"></span>
+                <span>@(string.IsNullOrWhiteSpace(_selectedModel) ? "AI assistant" : _selectedModel)</span>
+
+                <div class="version-switch" role="radiogroup" aria-label="API version">
+                    @foreach (var option in VersionOptions)
+                    {
+                        <button type="button"
+                                role="radio"
+                                aria-checked="@(_version == option.Version)"
+                                class="version-option @(_version == option.Version ? "active" : "")"
+                                title="@option.Description"
+                                disabled="@_isStreaming"
+                                @onclick="() => SelectVersion(option.Version)">
+                            @option.Label
+                        </button>
+                    }
+                </div>
+            </div>
+        </div>
+        <span class="preview-badge"><span aria-hidden="true">✦</span> PREVIEW</span>
+    </header>
+
+    <section class="chat-content" aria-label="Conversation">
+        <div class="chat-scroll" @ref="_messagesContainer">
+            @if (_messages.Count == 0)
+            {
+                <div class="welcome-state">
+                    <div class="welcome-orb" aria-hidden="true">✦</div>
+                    <p class="welcome-eyebrow">YOUR AI WORKSPACE</p>
+                    <h1>What can I help you <span>think through?</span></h1>
+                    <p class="welcome-copy">Ask a question, explore an idea, or start with one of these prompts.</p>
+
+                    <div class="suggestion-grid" aria-label="Suggested prompts">
+                        @foreach (var prompt in Suggestions)
+                        {
+                            <button class="suggestion-card" type="button" @onclick="() => UseSuggestion(prompt)">
+                                <span class="suggestion-arrow" aria-hidden="true">↗</span>
+                                <span>@prompt</span>
+                            </button>
+                        }
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="conversation-thread" role="log" aria-live="polite" aria-relevant="additions">
+                    @for (var i = 0; i < _messages.Count; i++)
+                    {
+                        var message = _messages[i];
+                        var isUser = message.Role == "user";
+                        var isStreamingThis = _isStreaming && i == _messages.Count - 1;
+
+                        @if (!isUser && isStreamingThis && string.IsNullOrEmpty(message.Content))
+                        {
+                            <div class="message-row assistant-message" aria-label="Assistant is thinking">
+                                <div class="message-avatar assistant-avatar" aria-hidden="true">✦</div>
+                                <div class="thinking-status">
+                                    <div class="typing-indicator" aria-hidden="true"><span></span><span></span><span></span></div>
+                                    <em>Thinking</em>
+                                </div>
+                            </div>
+                            continue;
+                        }
+
+                        <article class="message-row @(isUser ? "user-message" : "assistant-message")">
+                            <div class="message-avatar @(isUser ? "user-avatar" : "assistant-avatar")"
+                                 aria-hidden="true">
+                                @(isUser ? "Y" : "✦")
+                            </div>
+                            <div class="message-content">
+                                <div class="message-heading">
+                                    <strong>@(isUser ? "You" : "Assistant")</strong>
+                                    @if (!isUser)
+                                    {
+                                        <span>@CurrentVersion.Label · @(string.IsNullOrWhiteSpace(_selectedModel) ? "AI assistant" : _selectedModel)</span>
+                                    }
+                                </div>
+                                @if (isUser)
+                                {
+                                    <p class="message-text">@message.Content</p>
+                                }
+                                else
+                                {
+                                    <div class="message-text markdown-content">@((MarkupString)Markdown.ToHtml(message.Content, MarkdownPipeline))</div>
+                                    @if (!isStreamingThis)
+                                    {
+                                        <button type="button" class="copy-button" title="Copy"
+                                                @onclick="() => CopyAsync(message.Content)">
+                                            ⧉ Copy
+                                        </button>
+                                    }
+                                }
+                            </div>
+                        </article>
+                    }
+                    <div class="thread-end"></div>
+                </div>
+            }
+        </div>
+
+        <div class="composer-area">
+            @if (!string.IsNullOrWhiteSpace(_error))
+            {
+                <p class="chat-error" role="alert">@_error</p>
+            }
+
+            <div class="composer">
+                <textarea @ref="_inputBox"
+                          class="composer-input"
+                          rows="1"
+                          aria-label="Message your assistant"
+                          placeholder="Message your assistant..."
+                          @bind="_input"
+                          @bind:event="oninput"
+                          @onkeydown="OnInputKeyDown"
+                          disabled="@_isStreaming"></textarea>
+
+                @if (_isStreaming)
+                {
+                    <button class="send-button stop-button" type="button"
+                            aria-label="Stop generating" title="Stop generating"
+                            @onclick="StopGeneration">
+                        <span aria-hidden="true">■</span>
+                    </button>
+                }
+                else
+                {
+                    <button class="send-button" type="button"
+                            aria-label="Send message" title="Send message"
+                            disabled="@string.IsNullOrWhiteSpace(_input)"
+                            @onclick="SendAsync">
+                        <span aria-hidden="true">↑</span>
+                    </button>
+                }
+            </div>
+            <p class="composer-note">
+                Press Enter to send <span aria-hidden="true">·</span> Shift+Enter for a new line
+                <span aria-hidden="true">·</span> @CurrentVersion.Description
+            </p>
+        </div>
+    </section>
+</div>
+
+@code {
+    private readonly List<ChatMessageDto> _messages = [];
+
+    private string _conversationId =
+        Guid.NewGuid().ToString();
+
+    private string _input = "";
+    private string _selectedModel = "";
+    private string _error = "";
+
+    private bool _isStreaming;
+
+    private CancellationTokenSource? _cts;
+
+    private ElementReference _messagesContainer;
+    private ElementReference _inputBox;
+    private bool _forceScroll;
+
+    private static readonly MarkdownPipeline MarkdownPipeline = new MarkdownPipelineBuilder()
+        .UseAdvancedExtensions()
+        .DisableHtml()
+        .Build();
+
+    private enum ApiVersion { V1, V2 }
+
+    private sealed record VersionOption(ApiVersion Version, string Label, string Description);
+
+    private static readonly VersionOption[] VersionOptions =
+    [
+        new(ApiVersion.V1, "v1", "v1: ChatService (latest message only)"),
+        new(ApiVersion.V2, "v2", "v2: Agent orchestrator (full history, model routing)")
+    ];
+
+    private ApiVersion _version = ApiVersion.V2;
+
+    private VersionOption CurrentVersion => VersionOptions.First(o => o.Version == _version);
+
+    private void SelectVersion(ApiVersion version)
+    {
+        if (_isStreaming || version == _version)
+            return;
+
+        _version = version;
+        _selectedModel = "";
+        _error = "";
+    }
+
+    private static readonly string[] Suggestions =
+    [
+        "Help me brainstorm an app idea",
+        "Explain a complex topic simply",
+        "Draft a clear, friendly email",
+        "Plan a productive week"
+    ];
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await JS.InvokeVoidAsync("aiChat.initComposer", _inputBox);
+        }
+
+        await JS.InvokeVoidAsync("aiChat.autoResize", _inputBox);
+
+        // Follow the streaming reply, unless the user has scrolled up to read.
+        if (_messages.Count > 0)
+        {
+            await JS.InvokeVoidAsync("aiChat.scrollToEnd", _messagesContainer, !_forceScroll);
+            _forceScroll = false;
+        }
+    }
+
+    private async Task OnInputKeyDown(KeyboardEventArgs e)
+    {
+        // The newline itself is suppressed in JS (aiChat.initComposer).
+        if (e.Key == "Enter" && !e.ShiftKey && !e.IsComposing)
+        {
+            await SendAsync();
+        }
+    }
+
+    private void UseSuggestion(string prompt) => _input = prompt;
+
+    private async Task CopyAsync(string text)
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", text);
+        }
+        catch (JSException)
+        {
+            // Clipboard can be unavailable (e.g. non-secure context); ignore.
+        }
+    }
+
+    private async Task SendAsync()
+    {
+        var text = _input.Trim();
+
+        if (string.IsNullOrWhiteSpace(text) || _isStreaming)
+            return;
+
+        _error = "";
+        _selectedModel = "";
+        _input = "";
+
+        _messages.Add(new ChatMessageDto("user", text));
+        _forceScroll = true;
+
+        // Snapshot history before adding the assistant placeholder.
+        var request = new ChatRequest(
+            _conversationId,
+            [.. _messages]);
+
+        _messages.Add(new ChatMessageDto("assistant", ""));
+
+        var assistantIndex = _messages.Count - 1;
+
+        _cts = new CancellationTokenSource();
+        _isStreaming = true;
+
+        await InvokeAsync(StateHasChanged);
+
+        try
+        {
+            // Both versions yield the same ChatStreamEvent shape, so one loop handles them.
+            var events = _version == ApiVersion.V1
+                ? ChatApi.StreamV1Async(text, _cts.Token)
+                : ChatApi.StreamAsync(request, _cts.Token);
+
+            await foreach (var item in events)
+            {
+                switch (item.Type)
+                {
+                    case "metadata":
+                        _selectedModel = item.Model ?? "";
+                        break;
+
+                    case "delta":
+                        var current = _messages[assistantIndex];
+
+                        _messages[assistantIndex] = current with
+                        {
+                            Content = current.Content + item.Content
+                        };
+                        break;
+
+                    case "error":
+                        _error = item.Content ?? "Something went wrong.";
+                        break;
+
+                    case "done":
+                        continue; // nothing to render
+                }
+
+                StateHasChanged();
+            }
+        }
+        catch (OperationCanceledException)
+            when (_cts.IsCancellationRequested)
+        {
+            // Preserve partial assistant response.
+        }
+        catch (Exception ex)
+        {
+            _error = $"Unable to get AI response: {ex.Message}";
+        }
+        finally
+        {
+            if (string.IsNullOrWhiteSpace(
+                _messages[assistantIndex].Content))
+            {
+                _messages.RemoveAt(assistantIndex);
+            }
+
+            _isStreaming = false;
+
+            _cts.Dispose();
+            _cts = null;
+
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private void StopGeneration()
+    {
+        _cts?.Cancel();
+    }
+
+    public void Dispose()
+    {
+        _cts?.Cancel();
+        _cts?.Dispose();
+    }
+}

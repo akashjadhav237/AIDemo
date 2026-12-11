@@ -1,0 +1,28 @@
+{
+  "messages": [
+    {
+      "createdAt": "2026-11-30T06:44:10+00:00",
+      "role": "assistant",
+      "contents": [
+        {
+          "$type": "text",
+          "text": "4"
+        }
+      ],
+      "messageId": "chatcmpl-r6fesGvMDSEanmFZfqDVumyplH8paica"
+    }
+  ],
+  "responseId": "chatcmpl-r6fesGvMDSEanmFZfqDVumyplH8paica",
+  "modelId": "gpt-general",
+  "createdAt": "2026-11-30T06:44:10+00:00",
+  "finishReason": "stop",
+  "usage": {
+    "inputTokenCount": 1273,
+    "outputTokenCount": 2,
+    "totalTokenCount": 1275,
+    "cachedInputTokenCount": 834,
+    "additionalCounts": {
+      "InputTokenDetails.AudioTokenCount": 0
+    }
+  }
+}

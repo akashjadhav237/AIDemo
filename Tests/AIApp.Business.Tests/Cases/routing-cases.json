@@ -1,0 +1,26 @@
+[
+  {
+    "Name": "C# implementation request",
+    "Prompt": "Write a concise C# method named IsEven that accepts an int and returns whether it is even.",
+    "ExpectedAnswer": null,
+    "ExpectedModel": "gpt-coder"
+  },
+  {
+    "Name": "Classify customer feedback",
+    "Prompt": "Classify this customer feedback as positive, neutral, or negative.",
+    "ExpectedAnswer": null,
+    "ExpectedModel": "gpt-mini"
+  },
+  {
+    "Name": "General story request",
+    "Prompt": "Tell me a short story about a lighthouse.",
+    "ExpectedAnswer": null,
+    "ExpectedModel": "gpt-general"
+  },
+  {
+    "Name": "Ambiguous technical summary",
+    "Prompt": "Summarize the main idea of this C# tutorial for a beginner without writing code.",
+    "ExpectedAnswer": null,
+    "ExpectedModel": null
+  }
+]

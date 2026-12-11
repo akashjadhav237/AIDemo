@@ -1,0 +1,28 @@
+{
+  "messages": [
+    {
+      "createdAt": "2026-11-30T06:43:13+00:00",
+      "role": "assistant",
+      "contents": [
+        {
+          "$type": "text",
+          "text": "<S0>Let's think step by step:</S0>\n\n1. The QUERY asks for a thread-safe singleton class using Lazy<T> in C#.\n2. The RESPONSE provides a code example that implements a thread-safe singleton class using Lazy<T> in C#.\n3. The RESPONSE includes all essential details required for a comprehensive understanding, such as the use of Lazy<T>, thread safety, and a private constructor.\n4. The RESPONSE also includes additional relevant insights, such as the use of a public property to access the singleton instance.\n\n<S1>A thorough analysis of the RESPONSE reveals that it fully addresses the question with accurate and complete information, including all essential details required for a comprehensive understanding, and provides additional relevant insights.</S1>\n\n<S2>5</S2>"
+        }
+      ],
+      "messageId": "chatcmpl-wi9tjYlhvQucepCxVGzpRB2ZNKrVfYUn"
+    }
+  ],
+  "responseId": "chatcmpl-wi9tjYlhvQucepCxVGzpRB2ZNKrVfYUn",
+  "modelId": "gpt-general",
+  "createdAt": "2026-11-30T06:43:13+00:00",
+  "finishReason": "stop",
+  "usage": {
+    "inputTokenCount": 1402,
+    "outputTokenCount": 158,
+    "totalTokenCount": 1560,
+    "cachedInputTokenCount": 738,
+    "additionalCounts": {
+      "InputTokenDetails.AudioTokenCount": 0
+    }
+  }
+}

@@ -1,0 +1,15 @@
+/Users/ravi.gupta/repo/AIDemo/Business/bin/Debug/net10.0/AIApp.Business.deps.json
+/Users/ravi.gupta/repo/AIDemo/Business/bin/Debug/net10.0/AIApp.Business.dll
+/Users/ravi.gupta/repo/AIDemo/Business/bin/Debug/net10.0/AIApp.Business.pdb
+/Users/ravi.gupta/repo/AIDemo/Business/bin/Debug/net10.0/AIApp.Shared.dll
+/Users/ravi.gupta/repo/AIDemo/Business/bin/Debug/net10.0/AIApp.Shared.pdb
+/Users/ravi.gupta/repo/AIDemo/Business/obj/Debug/net10.0/AIApp.Business.csproj.AssemblyReference.cache
+/Users/ravi.gupta/repo/AIDemo/Business/obj/Debug/net10.0/AIApp.Business.GeneratedMSBuildEditorConfig.editorconfig
+/Users/ravi.gupta/repo/AIDemo/Business/obj/Debug/net10.0/AIApp.Business.AssemblyInfoInputs.cache
+/Users/ravi.gupta/repo/AIDemo/Business/obj/Debug/net10.0/AIApp.Business.AssemblyInfo.cs
+/Users/ravi.gupta/repo/AIDemo/Business/obj/Debug/net10.0/AIApp.Business.csproj.CoreCompileInputs.cache
+/Users/ravi.gupta/repo/AIDemo/Business/obj/Debug/net10.0/AIApp.Bu.1ADD849F.Up2Date
+/Users/ravi.gupta/repo/AIDemo/Business/obj/Debug/net10.0/AIApp.Business.dll
+/Users/ravi.gupta/repo/AIDemo/Business/obj/Debug/net10.0/refint/AIApp.Business.dll
+/Users/ravi.gupta/repo/AIDemo/Business/obj/Debug/net10.0/AIApp.Business.pdb
+/Users/ravi.gupta/repo/AIDemo/Business/obj/Debug/net10.0/ref/AIApp.Business.dll

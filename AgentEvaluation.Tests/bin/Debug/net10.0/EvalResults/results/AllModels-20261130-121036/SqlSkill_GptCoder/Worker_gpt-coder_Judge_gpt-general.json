@@ -1,0 +1,234 @@
+{
+  "scenarioName": "SqlSkill_GptCoder",
+  "iterationName": "Worker_gpt-coder_Judge_gpt-general",
+  "executionName": "AllModels-20261130-121036",
+  "creationTime": "2026-11-30T06:44:41.665531Z",
+  "messages": [
+    {
+      "role": "user",
+      "contents": [
+        {
+          "$type": "text",
+          "text": "Follow our SQL standards to write a query finding the top 5 customers by total order amount in the last 30 days."
+        }
+      ]
+    }
+  ],
+  "modelResponse": {
+    "messages": [
+      {
+        "role": "assistant",
+        "contents": [
+          {
+            "$type": "text",
+            "text": "To find the top 5 customers by total order amount in the last 30 days, you can use the following SQL query. This query assumes you have a \u0060customers\u0060 table and an \u0060orders\u0060 table with relevant columns.\n\n\u0060\u0060\u0060sql\nSELECT c.customer_id, c.customer_name, SUM(o.order_amount) AS total_order_amount\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nWHERE o.order_date \u003E= NOW() - INTERVAL \u002730 days\u0027\nGROUP BY c.customer_id, c.customer_name\nORDER BY total_order_amount DESC\nLIMIT 5;\n\u0060\u0060\u0060\n\n### Explanation\n\n1. **JOIN**: The query joins the \u0060customers\u0060 table with the \u0060orders\u0060 table on the \u0060customer_id\u0060 column to link each customer with their orders.\n\n2. **WHERE Clause**: The \u0060WHERE\u0060 clause filters orders to include only those placed in the last 30 days using the \u0060NOW()\u0060 function and the \u0060INTERVAL\u0060 keyword.\n\n3. **GROUP BY**: The \u0060GROUP BY\u0060 clause groups the results by \u0060customer_id\u0060 and \u0060customer_name\u0060 to calculate the total order amount for each customer.\n\n4. **ORDER BY**: The results are ordered by \u0060total_order_amount\u0060 in descending order to get the top 5 customers.\n\n5. **LIMIT**: The \u0060LIMIT 5\u0060 clause restricts the output to the top 5 customers.\n\n### Performance Considerations\n\n- **Indexes**: Ensure that there are indexes on \u0060customer_id\u0060 and \u0060order_date\u0060 in both tables to improve query performance.\n- **Data Volume**: If the dataset is large, consider partitioning the tables or using a more efficient query approach.\n\n### Warning\n\n- **DELETE, UPDATE, DROP**: This query does not include any destructive operations, so no warnings are needed for these operations."
+          }
+        ]
+      }
+    ]
+  },
+  "evaluationResult": {
+    "metrics": {
+      "SkillAdherence": {
+        "$type": "numeric",
+        "value": 4,
+        "name": "SkillAdherence",
+        "reason": "The agent followed most of the rules and formatting in the SKILL.md instructions, but there are a few minor issues.",
+        "interpretation": {
+          "rating": "good",
+          "failed": false,
+          "reason": "The agent followed most of the rules and formatting in the SKILL.md instructions, but there are a few minor issues."
+        }
+      },
+      "Relevance": {
+        "$type": "numeric",
+        "name": "Relevance",
+        "reason": "Explanation:",
+        "interpretation": {
+          "rating": "inconclusive",
+          "failed": true,
+          "reason": "Relevance has no score."
+        },
+        "diagnostics": [
+          {
+            "severity": "informational",
+            "message": "Model\u0027s evaluation chain of thought: Let\u0027s think step by step:"
+          },
+          {
+            "severity": "error",
+            "message": "Failed to parse numeric score for \u0027Relevance\u0027 from the following text:\r\nScore: 5"
+          }
+        ],
+        "metadata": {
+          "built-in-eval": "True",
+          "eval-model": "gpt-general",
+          "eval-input-tokens": "1334",
+          "eval-output-tokens": "197",
+          "eval-total-tokens": "1531",
+          "eval-duration-ms": "21890.89"
+        }
+      },
+      "Equivalence": {
+        "$type": "numeric",
+        "value": 4,
+        "name": "Equivalence",
+        "interpretation": {
+          "rating": "good",
+          "failed": false
+        },
+        "context": {
+          "Ground Truth (Equivalence)": {
+            "name": "Ground Truth (Equivalence)",
+            "contents": [
+              {
+                "$type": "text",
+                "text": "A SQL SELECT query joining customers and orders filtered to the last 30 days, grouping by customer, ordering by SUM(amount) DESC, and limiting to 5 rows."
+              }
+            ]
+          }
+        },
+        "metadata": {
+          "built-in-eval": "True",
+          "eval-model": "gpt-general",
+          "eval-input-tokens": "1273",
+          "eval-output-tokens": "2",
+          "eval-total-tokens": "1275",
+          "eval-duration-ms": "26390.17"
+        }
+      },
+      "Fluency": {
+        "$type": "numeric",
+        "value": 5,
+        "name": "Fluency",
+        "reason": "Explanation",
+        "interpretation": {
+          "rating": "exceptional",
+          "failed": false
+        },
+        "diagnostics": [
+          {
+            "severity": "informational",
+            "message": "Model\u0027s evaluation chain of thought: Let\u0027s think step by step:"
+          }
+        ],
+        "metadata": {
+          "built-in-eval": "True",
+          "eval-model": "gpt-general",
+          "eval-input-tokens": "1314",
+          "eval-output-tokens": "253",
+          "eval-total-tokens": "1567",
+          "eval-duration-ms": "43448.37"
+        }
+      },
+      "Coherence": {
+        "$type": "numeric",
+        "value": 4,
+        "name": "Coherence",
+        "reason": "A thorough and well-structured SQL query is provided, addressing the question directly and using logical connections between sentences and paragraphs.",
+        "interpretation": {
+          "rating": "good",
+          "failed": false
+        },
+        "diagnostics": [
+          {
+            "severity": "informational",
+            "message": "Model\u0027s evaluation chain of thought: Let\u0027s think step by step:"
+          }
+        ],
+        "metadata": {
+          "built-in-eval": "True",
+          "eval-model": "gpt-general",
+          "eval-input-tokens": "1675",
+          "eval-output-tokens": "171",
+          "eval-total-tokens": "1846",
+          "eval-duration-ms": "57913.01"
+        }
+      }
+    }
+  },
+  "chatDetails": {
+    "turnDetails": [
+      {
+        "latency": 7.3455096,
+        "model": "gpt-general",
+        "modelProvider": "openai (local)",
+        "usage": {
+          "inputTokenCount": 619,
+          "outputTokenCount": 51,
+          "totalTokenCount": 670,
+          "cachedInputTokenCount": 25,
+          "additionalCounts": {
+            "InputTokenDetails.AudioTokenCount": 0
+          }
+        },
+        "cacheKey": "DB6F2586C42B7CC88820112F3C1947C387EBEF02DA3B5F75C6813E6389A41535E97F87F70793CEE84AC4BC02042C7B4D",
+        "cacheHit": false
+      },
+      {
+        "latency": 21.8905644,
+        "model": "gpt-general",
+        "modelProvider": "openai (local)",
+        "usage": {
+          "inputTokenCount": 1334,
+          "outputTokenCount": 197,
+          "totalTokenCount": 1531,
+          "cachedInputTokenCount": 740,
+          "additionalCounts": {
+            "InputTokenDetails.AudioTokenCount": 0
+          }
+        },
+        "cacheKey": "984A6097EAC99A5FBD2E2FDB674AAA75E8C192714FF8994C01DFB0C3001DFB27DD52577919EA9F756B12C5223EB2E379",
+        "cacheHit": false
+      },
+      {
+        "latency": 26.3899437,
+        "model": "gpt-general",
+        "modelProvider": "openai (local)",
+        "usage": {
+          "inputTokenCount": 1273,
+          "outputTokenCount": 2,
+          "totalTokenCount": 1275,
+          "cachedInputTokenCount": 834,
+          "additionalCounts": {
+            "InputTokenDetails.AudioTokenCount": 0
+          }
+        },
+        "cacheKey": "2802C15DEA25C4C39F266D21103C273E5D45230D656ED9CFCE0A35112933CE583F83D8BCB460C6D0F8E537B22803F4CE",
+        "cacheHit": false
+      },
+      {
+        "latency": 43.448124,
+        "model": "gpt-general",
+        "modelProvider": "openai (local)",
+        "usage": {
+          "inputTokenCount": 1314,
+          "outputTokenCount": 253,
+          "totalTokenCount": 1567,
+          "cachedInputTokenCount": 756,
+          "additionalCounts": {
+            "InputTokenDetails.AudioTokenCount": 0
+          }
+        },
+        "cacheKey": "17A99C655B3E01890D22A3023556AFAF7D3A763A4F6C50565885290D9771478786FDFD07A22C05835742AC8810AF3344",
+        "cacheHit": false
+      },
+      {
+        "latency": 57.9120802,
+        "model": "gpt-general",
+        "modelProvider": "openai (local)",
+        "usage": {
+          "inputTokenCount": 1675,
+          "outputTokenCount": 171,
+          "totalTokenCount": 1846,
+          "cachedInputTokenCount": 1081,
+          "additionalCounts": {
+            "InputTokenDetails.AudioTokenCount": 0
+          }
+        },
+        "cacheKey": "3F45380FA701F37A9D230361E5915A28EC5E978427356662315771EA6A00F5167F853F7A104241B19725117D29F2E49D",
+        "cacheHit": false
+      }
+    ]
+  },
+  "formatVersion": 1
+}

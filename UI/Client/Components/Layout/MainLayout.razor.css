@@ -1,0 +1,37 @@
+.page {
+    display: grid;
+    grid-template-columns: 252px minmax(0, 1fr);
+    height: 100%;
+    min-height: 0;
+    background: #0c0d12;
+}
+
+.sidebar {
+    min-width: 0;
+    border-right: 1px solid #24252e;
+    background: #111219;
+}
+
+.main-content {
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+@media (max-width: 760px) {
+    .page {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sidebar {
+        border-right: 0;
+        border-bottom: 1px solid #24252e;
+    }
+
+    .main-content {
+        min-height: 0;
+        flex: 1;
+    }
+}

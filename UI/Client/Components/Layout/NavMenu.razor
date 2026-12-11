@@ -1,0 +1,40 @@
+﻿@inject NavigationManager Navigation
+
+<div class="sidebar-content">
+    <a class="brand-link" href="/" aria-label="AI Studio home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-name">AI <span>Studio</span></span>
+    </a>
+
+    <button class="new-chat-button" type="button" @onclick="StartNewChat">
+        <span class="new-chat-plus" aria-hidden="true">+</span>
+        <span>New chat</span>
+    </button>
+
+    <div class="sidebar-label">Workspace</div>
+    <nav class="sidebar-nav" aria-label="Main navigation">
+        <NavLink class="sidebar-link" href="/" Match="NavLinkMatch.All">
+            <span class="sidebar-icon" aria-hidden="true">✧</span>
+            <span>Assistant</span>
+        </NavLink>
+        <NavLink class="sidebar-link" href="weather">
+            <span class="sidebar-icon" aria-hidden="true">◷</span>
+            <span>Weather demo</span>
+        </NavLink>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="account-card">
+            <span class="account-avatar" aria-hidden="true">A</span>
+            <span class="account-copy">
+                <strong>AI Workspace</strong>
+                <span>Prototype environment</span>
+            </span>
+            <span class="account-status" title="Ready"></span>
+        </div>
+    </div>
+</div>
+
+@code {
+    private void StartNewChat() => Navigation.NavigateTo("/", forceLoad: true);
+}

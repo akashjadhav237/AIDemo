@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <link href="lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="app.css" rel="stylesheet" />
+    <link href="AIApp.Client.styles.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <meta name="theme-color" content="#0c0d12" />
+    <title>AI Studio</title>
+</head>
+<body>
+    <div id="app">Loading...</div>
+    <div id="blazor-error-ui">
+        An unhandled error has occurred.
+        <a href="" class="reload">Reload</a>
+        <a class="dismiss">🗙</a>
+    </div>
+    <script>
+        window.aiChat = {
+            // onlyIfNearBottom: don't yank the view if the user scrolled up to read.
+            scrollToEnd: function (element, onlyIfNearBottom) {
+                if (!element) {
+                    return;
+                }
+                if (onlyIfNearBottom) {
+                    const distance = element.scrollHeight - element.scrollTop - element.clientHeight;
+                    if (distance > 120) {
+                        return;
+                    }
+                }
+                element.scrollTop = element.scrollHeight;
+            },
+            // Enter sends (handled in Blazor); this only stops Enter from inserting a newline.
+            initComposer: function (textarea) {
+                if (!textarea) {
+                    return;
+                }
+                textarea.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+                        e.preventDefault();
+                    }
+                });
+                textarea.addEventListener('input', function () {
+                    window.aiChat.autoResize(textarea);
+                });
+                textarea.focus();
+            },
+            // Grow the textarea with its content, up to the CSS max-height.
+            autoResize: function (textarea) {
+                if (!textarea) {
+                    return;
+                }
+                textarea.style.height = 'auto';
+                textarea.style.height = textarea.scrollHeight + 'px';
+            }
+        };
+    </script>
+    <script src="_framework/blazor.webassembly.js"></script>
+</body>
+</html>

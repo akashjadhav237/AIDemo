@@ -1,0 +1,123 @@
+{
+  "scenarioName": "GeneralAssistantSkill_GptGeneral",
+  "iterationName": "Worker_gpt-general_Judge_gpt-mini",
+  "executionName": "AllModels-20261130-112023",
+  "creationTime": "2026-11-30T06:04:42.839125Z",
+  "messages": [
+    {
+      "role": "user",
+      "contents": [
+        {
+          "$type": "text",
+          "text": "Create a structured 30-minute sprint retrospective agenda with timeboxes for a 5-person engineering team."
+        }
+      ]
+    }
+  ],
+  "modelResponse": {
+    "messages": [
+      {
+        "role": "assistant",
+        "contents": [
+          {
+            "$type": "text",
+            "text": "**30-Minute Sprint Retrospective Agenda for 5-Person Engineering Team**\n\n**Time:** 30 minutes\n\n**Objective:** To reflect on the recent sprint, identify areas for improvement, and plan for the next sprint.\n\n**Agenda:**\n\n1. **Introduction and Ground Rules (2 minutes)**\n\t* Briefly introduce the purpose of the retrospective and the ground rules for the discussion.\n\t* Encourage active listening, respect, and open-mindedness.\n2. **What Went Well (5 minutes)**\n\t* Ask each team member to share one thing that went well during the sprint.\n\t* Encourage brief, positive contributions.\n3. **What Didn\u0027t Go Well (10 minutes)**\n\t* Ask each team member to share one thing that didn\u0027t go well during the sprint.\n\t* Encourage detailed, honest contributions.\n4. **Root Cause Analysis (5 minutes)**\n\t* Ask the team to discuss the root cause of the issues that didn\u0027t go well.\n\t* Encourage collaboration and idea-sharing.\n5. **Action Items and Next Steps (5 minutes)**\n\t* Ask each team member to share one action item or next step they will take to address the issues discussed.\n\t* Encourage concrete, actionable contributions.\n6. **Conclusion and Commitment (3 minutes)**\n\t* Summarize the key takeaways from the retrospective.\n\t* Ask each team member to commit to implementing the agreed-upon action items.\n\n**Timeboxing:**\n\n* Each team member will have 2-3 minutes to contribute to each section.\n* The facilitator will ensure that each team member has an opportunity to share their thoughts and ideas.\n\n**Tips for Facilitation:**\n\n* Encourage active listening and respect among team members.\n* Use open-ended questions to facilitate discussion and idea-sharing.\n* Take notes during the retrospective to capture key takeaways and action items.\n* Ensure that the discussion remains focused and on-topic."
+          }
+        ]
+      }
+    ]
+  },
+  "evaluationResult": {
+    "metrics": {
+      "Equivalence": {
+        "$type": "numeric",
+        "value": 5,
+        "name": "Equivalence",
+        "interpretation": {
+          "rating": "exceptional",
+          "failed": false
+        },
+        "context": {
+          "Ground Truth (Equivalence)": {
+            "name": "Ground Truth (Equivalence)",
+            "contents": [
+              {
+                "$type": "text",
+                "text": "A 30-minute sprint retrospective agenda divided into timeboxed sections: check-in, what went well, what needs improvement, and action items."
+              }
+            ]
+          }
+        },
+        "metadata": {
+          "built-in-eval": "True",
+          "eval-model": "gpt-mini",
+          "eval-input-tokens": "1280",
+          "eval-output-tokens": "2",
+          "eval-total-tokens": "1282",
+          "eval-duration-ms": "45844.82"
+        }
+      },
+      "Relevance": {
+        "$type": "none",
+        "name": "Relevance",
+        "diagnostics": [
+          {
+            "severity": "error",
+            "message": "System.ClientModel.ClientResultException: HTTP 500 (server_error: )\n\nContext size has been exceeded.\n   at OpenAI.ClientPipelineExtensions.ProcessMessageAsync(ClientPipeline pipeline, PipelineMessage message, RequestOptions options)\n   at OpenAI.Chat.ChatClient.CompleteChatAsync(BinaryContent content, RequestOptions options)\n   at OpenAI.Chat.ChatClient.CompleteChatAsync(IEnumerable\u00601 messages, ChatCompletionOptions options, RequestOptions requestOptions)\n   at Microsoft.Extensions.AI.OpenAIChatClient.GetResponseAsync(IEnumerable\u00601 messages, ChatOptions options, CancellationToken cancellationToken)\n   at Microsoft.Extensions.AI.CachingChatClient.GetCachedResponseAsync(IEnumerable\u00601 messages, ChatOptions options, CancellationToken cancellationToken)\n   at Microsoft.Extensions.AI.Evaluation.Utilities.TimingHelper.ExecuteWithTimingAsync[TResult](Func\u00601 operation)\n   at Microsoft.Extensions.AI.Evaluation.Quality.RelevanceEvaluator.EvaluateAsync(IEnumerable\u00601 messages, ChatResponse modelResponse, ChatConfiguration chatConfiguration, IEnumerable\u00601 additionalContext, CancellationToken cancellationToken)\n   at Microsoft.Extensions.AI.Evaluation.CompositeEvaluator.\u003C\u003Ec__DisplayClass7_0.\u003C\u003CEvaluateAndStreamResultsAsync\u003Eg__EvaluateAsync|0\u003Ed.MoveNext()"
+          }
+        ]
+      },
+      "Fluency": {
+        "$type": "none",
+        "name": "Fluency",
+        "diagnostics": [
+          {
+            "severity": "error",
+            "message": "System.ClientModel.ClientResultException: HTTP 500 (server_error: )\n\nContext size has been exceeded.\n   at OpenAI.ClientPipelineExtensions.ProcessMessageAsync(ClientPipeline pipeline, PipelineMessage message, RequestOptions options)\n   at OpenAI.Chat.ChatClient.CompleteChatAsync(BinaryContent content, RequestOptions options)\n   at OpenAI.Chat.ChatClient.CompleteChatAsync(IEnumerable\u00601 messages, ChatCompletionOptions options, RequestOptions requestOptions)\n   at Microsoft.Extensions.AI.OpenAIChatClient.GetResponseAsync(IEnumerable\u00601 messages, ChatOptions options, CancellationToken cancellationToken)\n   at Microsoft.Extensions.AI.CachingChatClient.GetCachedResponseAsync(IEnumerable\u00601 messages, ChatOptions options, CancellationToken cancellationToken)\n   at Microsoft.Extensions.AI.Evaluation.Utilities.TimingHelper.ExecuteWithTimingAsync[TResult](Func\u00601 operation)\n   at Microsoft.Extensions.AI.Evaluation.Quality.FluencyEvaluator.EvaluateAsync(IEnumerable\u00601 messages, ChatResponse modelResponse, ChatConfiguration chatConfiguration, IEnumerable\u00601 additionalContext, CancellationToken cancellationToken)\n   at Microsoft.Extensions.AI.Evaluation.CompositeEvaluator.\u003C\u003Ec__DisplayClass7_0.\u003C\u003CEvaluateAndStreamResultsAsync\u003Eg__EvaluateAsync|0\u003Ed.MoveNext()"
+          }
+        ]
+      },
+      "SkillAdherence": {
+        "$type": "none",
+        "name": "SkillAdherence",
+        "diagnostics": [
+          {
+            "severity": "error",
+            "message": "System.ClientModel.ClientResultException: HTTP 500 (server_error: )\n\nContext size has been exceeded.\n   at OpenAI.ClientPipelineExtensions.ProcessMessageAsync(ClientPipeline pipeline, PipelineMessage message, RequestOptions options)\n   at OpenAI.Chat.ChatClient.CompleteChatAsync(BinaryContent content, RequestOptions options)\n   at OpenAI.Chat.ChatClient.CompleteChatAsync(IEnumerable\u00601 messages, ChatCompletionOptions options, RequestOptions requestOptions)\n   at Microsoft.Extensions.AI.OpenAIChatClient.GetResponseAsync(IEnumerable\u00601 messages, ChatOptions options, CancellationToken cancellationToken)\n   at Microsoft.Extensions.AI.CachingChatClient.GetCachedResponseAsync(IEnumerable\u00601 messages, ChatOptions options, CancellationToken cancellationToken)\n   at Microsoft.Extensions.AI.ChatClientStructuredOutputExtensions.GetResponseAsync[T](IChatClient chatClient, IEnumerable\u00601 messages, JsonSerializerOptions serializerOptions, ChatOptions options, Nullable\u00601 useJsonSchemaResponseFormat, CancellationToken cancellationToken)\n   at AgentEvaluation.Tests.SkillAdherenceEvaluator.EvaluateAsync(IEnumerable\u00601 messages, ChatResponse modelResponse, ChatConfiguration chatConfiguration, IEnumerable\u00601 additionalContext, CancellationToken cancellationToken) in /Users/ravi.gupta/repo/AIDemo/AgentEvaluation.Tests/SkillAdherenceEvaluator.cs:line 94\n   at Microsoft.Extensions.AI.Evaluation.CompositeEvaluator.\u003C\u003Ec__DisplayClass7_0.\u003C\u003CEvaluateAndStreamResultsAsync\u003Eg__EvaluateAsync|0\u003Ed.MoveNext()"
+          }
+        ]
+      },
+      "Coherence": {
+        "$type": "none",
+        "name": "Coherence",
+        "diagnostics": [
+          {
+            "severity": "error",
+            "message": "System.ClientModel.ClientResultException: HTTP 500 (server_error: )\n\nContext size has been exceeded.\n   at OpenAI.ClientPipelineExtensions.ProcessMessageAsync(ClientPipeline pipeline, PipelineMessage message, RequestOptions options)\n   at OpenAI.Chat.ChatClient.CompleteChatAsync(BinaryContent content, RequestOptions options)\n   at OpenAI.Chat.ChatClient.CompleteChatAsync(IEnumerable\u00601 messages, ChatCompletionOptions options, RequestOptions requestOptions)\n   at Microsoft.Extensions.AI.OpenAIChatClient.GetResponseAsync(IEnumerable\u00601 messages, ChatOptions options, CancellationToken cancellationToken)\n   at Microsoft.Extensions.AI.CachingChatClient.GetCachedResponseAsync(IEnumerable\u00601 messages, ChatOptions options, CancellationToken cancellationToken)\n   at Microsoft.Extensions.AI.Evaluation.Utilities.TimingHelper.ExecuteWithTimingAsync[TResult](Func\u00601 operation)\n   at Microsoft.Extensions.AI.Evaluation.Quality.CoherenceEvaluator.EvaluateAsync(IEnumerable\u00601 messages, ChatResponse modelResponse, ChatConfiguration chatConfiguration, IEnumerable\u00601 additionalContext, CancellationToken cancellationToken)\n   at Microsoft.Extensions.AI.Evaluation.CompositeEvaluator.\u003C\u003Ec__DisplayClass7_0.\u003C\u003CEvaluateAndStreamResultsAsync\u003Eg__EvaluateAsync|0\u003Ed.MoveNext()"
+          }
+        ]
+      }
+    }
+  },
+  "chatDetails": {
+    "turnDetails": [
+      {
+        "latency": 45.8446727,
+        "model": "gpt-mini",
+        "modelProvider": "openai (local)",
+        "usage": {
+          "inputTokenCount": 1280,
+          "outputTokenCount": 2,
+          "totalTokenCount": 1282,
+          "cachedInputTokenCount": 0,
+          "additionalCounts": {
+            "InputTokenDetails.AudioTokenCount": 0
+          }
+        },
+        "cacheKey": "A3D1262CB8FF505F1FAB7F0F433CFCA1F528D3911964D59883094E9C98A99380E457821F2BD7CC003D2BF2138FD3CA0F",
+        "cacheHit": false
+      }
+    ]
+  },
+  "formatVersion": 1
+}

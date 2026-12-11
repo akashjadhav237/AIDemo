@@ -1,0 +1,118 @@
+{
+  "scenarioName": "DataExtractionSkill_GptMini",
+  "iterationName": "Worker_gpt-mini_Judge_gpt-general",
+  "executionName": "AllModels-20261130-003949",
+  "creationTime": "2026-11-29T19:09:50.104295Z",
+  "messages": [
+    {
+      "role": "user",
+      "contents": [
+        {
+          "$type": "text",
+          "text": "Extract the client name, invoice number, date, and amount: Invoice #104 issued to John Doe on 2026-11-29 for $450.00."
+        }
+      ]
+    }
+  ],
+  "modelResponse": {
+    "messages": [
+      {
+        "role": "assistant",
+        "contents": [
+          {
+            "$type": "text",
+            "text": ""
+          }
+        ]
+      }
+    ]
+  },
+  "evaluationResult": {
+    "metrics": {
+      "Coherence": {
+        "$type": "numeric",
+        "name": "Coherence",
+        "diagnostics": [
+          {
+            "severity": "error",
+            "message": "The modelResponse supplied for evaluation was null or empty."
+          }
+        ],
+        "metadata": {
+          "built-in-eval": "True"
+        }
+      },
+      "Relevance": {
+        "$type": "numeric",
+        "name": "Relevance",
+        "diagnostics": [
+          {
+            "severity": "error",
+            "message": "The modelResponse supplied for evaluation was null or empty."
+          }
+        ],
+        "metadata": {
+          "built-in-eval": "True"
+        }
+      },
+      "Fluency": {
+        "$type": "numeric",
+        "name": "Fluency",
+        "diagnostics": [
+          {
+            "severity": "error",
+            "message": "The modelResponse supplied for evaluation was null or empty."
+          }
+        ],
+        "metadata": {
+          "built-in-eval": "True"
+        }
+      },
+      "Equivalence": {
+        "$type": "numeric",
+        "name": "Equivalence",
+        "diagnostics": [
+          {
+            "severity": "error",
+            "message": "The modelResponse supplied for evaluation was null or empty."
+          }
+        ],
+        "metadata": {
+          "built-in-eval": "True"
+        }
+      },
+      "SkillAdherence": {
+        "$type": "numeric",
+        "value": 2,
+        "name": "SkillAdherence",
+        "reason": "The agent partially followed the rules and formatting in the SKILL.md instructions. However, there were several instances of inaccuracies, missing information, and formatting issues. The agent failed to extract the client name correctly, and the invoice number was not extracted. The date was extracted but not normalized. The amount was extracted but not normalized. The agent also failed to identify missing information and ambiguities. Additionally, the agent\u0027s response was not syntactically valid JSON.",
+        "interpretation": {
+          "rating": "unacceptable",
+          "failed": true,
+          "reason": "The agent partially followed the rules and formatting in the SKILL.md instructions. However, there were several instances of inaccuracies, missing information, and formatting issues. The agent failed to extract the client name correctly, and the invoice number was not extracted. The date was extracted but not normalized. The amount was extracted but not normalized. The agent also failed to identify missing information and ambiguities. Additionally, the agent\u0027s response was not syntactically valid JSON."
+        }
+      }
+    }
+  },
+  "chatDetails": {
+    "turnDetails": [
+      {
+        "latency": 0.0116366,
+        "model": "gpt-general",
+        "modelProvider": "openai (local)",
+        "usage": {
+          "inputTokenCount": 1119,
+          "outputTokenCount": 119,
+          "totalTokenCount": 1238,
+          "cachedInputTokenCount": 0,
+          "additionalCounts": {
+            "InputTokenDetails.AudioTokenCount": 0
+          }
+        },
+        "cacheKey": "D2506D809E9628A7E225D09CF59E9215021EA3473A46F304C0554590DCCAC75EAB024B8B2042CDFCACA5D45329E5A722",
+        "cacheHit": true
+      }
+    ]
+  },
+  "formatVersion": 1
+}

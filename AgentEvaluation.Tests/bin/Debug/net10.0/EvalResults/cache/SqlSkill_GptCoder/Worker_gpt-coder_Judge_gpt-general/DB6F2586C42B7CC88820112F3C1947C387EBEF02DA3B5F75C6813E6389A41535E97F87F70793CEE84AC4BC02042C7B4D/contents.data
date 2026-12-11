@@ -1,0 +1,28 @@
+{
+  "messages": [
+    {
+      "createdAt": "2026-11-30T06:43:51+00:00",
+      "role": "assistant",
+      "contents": [
+        {
+          "$type": "text",
+          "text": "{\n  \"score\": 4,\n  \"passed\": true,\n  \"reason\": \"The agent followed most of the rules and formatting in the SKILL.md instructions, but there are a few minor issues.\"\n}"
+        }
+      ],
+      "messageId": "chatcmpl-XdTvMS9F2cqwaAps4gcuR7JOMkuTNJi8"
+    }
+  ],
+  "responseId": "chatcmpl-XdTvMS9F2cqwaAps4gcuR7JOMkuTNJi8",
+  "modelId": "gpt-general",
+  "createdAt": "2026-11-30T06:43:51+00:00",
+  "finishReason": "stop",
+  "usage": {
+    "inputTokenCount": 619,
+    "outputTokenCount": 51,
+    "totalTokenCount": 670,
+    "cachedInputTokenCount": 25,
+    "additionalCounts": {
+      "InputTokenDetails.AudioTokenCount": 0
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "messages": [
+    {
+      "createdAt": "2026-11-30T06:42:45+00:00",
+      "role": "assistant",
+      "contents": [
+        {
+          "$type": "text",
+          "text": "{\n  \"score\": 3,\n  \"passed\": false,\n  \"reason\": \"The agent partially followed the rules and formatting in the SKILL.md instructions. The agent extracted the required information but did not follow the exact formatting and structure specified in the guidelines. The agent also did not provide a structured JSON output as requested.\"\n}"
+        }
+      ],
+      "messageId": "chatcmpl-zu9jLxZYARNhz7UX8xt4WcBSpJ1f9qOy"
+    }
+  ],
+  "responseId": "chatcmpl-zu9jLxZYARNhz7UX8xt4WcBSpJ1f9qOy",
+  "modelId": "gpt-general",
+  "createdAt": "2026-11-30T06:42:45+00:00",
+  "finishReason": "stop",
+  "usage": {
+    "inputTokenCount": 1206,
+    "outputTokenCount": 75,
+    "totalTokenCount": 1281,
+    "cachedInputTokenCount": 25,
+    "additionalCounts": {
+      "InputTokenDetails.AudioTokenCount": 0
+    }
+  }
+}

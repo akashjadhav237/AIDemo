@@ -1,0 +1,234 @@
+{
+  "scenarioName": "DataExtractionSkill_GptMini",
+  "iterationName": "Worker_gpt-mini_Judge_gpt-general",
+  "executionName": "AllModels-20261130-121036",
+  "creationTime": "2026-11-30T06:42:45.570553Z",
+  "messages": [
+    {
+      "role": "user",
+      "contents": [
+        {
+          "$type": "text",
+          "text": "Extract the client name, invoice number, date, and amount: Invoice #104 issued to John Doe on 2026-11-29 for $450.00."
+        }
+      ]
+    }
+  ],
+  "modelResponse": {
+    "messages": [
+      {
+        "role": "assistant",
+        "contents": [
+          {
+            "$type": "text",
+            "text": "It seems that the required resource \u0027invoice_extraction_guide\u0027 is not found in the \u0027data-extraction\u0027 skill. I will proceed to manually extract the required information from the provided text.\n\nInvoice #104 issued to John Doe on 2026-11-29 for $450.00.\n\nClient Name: John Doe\nInvoice Number: 104\nDate: 2026-11-29\nAmount: $450.00"
+          }
+        ]
+      }
+    ]
+  },
+  "evaluationResult": {
+    "metrics": {
+      "Relevance": {
+        "$type": "numeric",
+        "value": 4,
+        "name": "Relevance",
+        "reason": "Explanation",
+        "interpretation": {
+          "rating": "good",
+          "failed": false
+        },
+        "diagnostics": [
+          {
+            "severity": "informational",
+            "message": "Model\u0027s evaluation chain of thought: Let\u0027s think step by step:"
+          }
+        ],
+        "metadata": {
+          "built-in-eval": "True",
+          "eval-model": "gpt-general",
+          "eval-input-tokens": "1065",
+          "eval-output-tokens": "180",
+          "eval-total-tokens": "1245",
+          "eval-duration-ms": "12177.69"
+        }
+      },
+      "Equivalence": {
+        "$type": "numeric",
+        "value": 4,
+        "name": "Equivalence",
+        "interpretation": {
+          "rating": "good",
+          "failed": false
+        },
+        "context": {
+          "Ground Truth (Equivalence)": {
+            "name": "Ground Truth (Equivalence)",
+            "contents": [
+              {
+                "$type": "text",
+                "text": "Client: John Doe, Invoice: #104, Date: 2026-11-29, Amount: $450.00."
+              }
+            ]
+          }
+        },
+        "metadata": {
+          "built-in-eval": "True",
+          "eval-model": "gpt-general",
+          "eval-input-tokens": "998",
+          "eval-output-tokens": "2",
+          "eval-total-tokens": "1000",
+          "eval-duration-ms": "21182.72"
+        }
+      },
+      "Fluency": {
+        "$type": "numeric",
+        "value": 4,
+        "name": "Fluency",
+        "reason": "Explanation:",
+        "interpretation": {
+          "rating": "good",
+          "failed": false
+        },
+        "diagnostics": [
+          {
+            "severity": "informational",
+            "message": "Model\u0027s evaluation chain of thought: Let\u0027s think step by step:"
+          }
+        ],
+        "metadata": {
+          "built-in-eval": "True",
+          "eval-model": "gpt-general",
+          "eval-input-tokens": "1036",
+          "eval-output-tokens": "163",
+          "eval-total-tokens": "1199",
+          "eval-duration-ms": "31919.87"
+        }
+      },
+      "Coherence": {
+        "$type": "numeric",
+        "name": "Coherence",
+        "reason": "Explanation:",
+        "interpretation": {
+          "rating": "inconclusive",
+          "failed": true,
+          "reason": "Coherence has no score."
+        },
+        "diagnostics": [
+          {
+            "severity": "informational",
+            "message": "Model\u0027s evaluation chain of thought: Let\u0027s think step by step:"
+          },
+          {
+            "severity": "error",
+            "message": "Failed to parse numeric score for \u0027Coherence\u0027 from the following text:\r\nScore: 5"
+          }
+        ],
+        "metadata": {
+          "built-in-eval": "True",
+          "eval-model": "gpt-general",
+          "eval-input-tokens": "1406",
+          "eval-output-tokens": "134",
+          "eval-total-tokens": "1540",
+          "eval-duration-ms": "41998.99"
+        }
+      },
+      "SkillAdherence": {
+        "$type": "numeric",
+        "value": 3,
+        "name": "SkillAdherence",
+        "reason": "The agent partially followed the rules and formatting in the SKILL.md instructions. The agent extracted the required information but did not follow the exact formatting and structure specified in the guidelines. The agent also did not provide a structured JSON output as requested.",
+        "interpretation": {
+          "rating": "unacceptable",
+          "failed": true,
+          "reason": "The agent partially followed the rules and formatting in the SKILL.md instructions. The agent extracted the required information but did not follow the exact formatting and structure specified in the guidelines. The agent also did not provide a structured JSON output as requested."
+        }
+      }
+    }
+  },
+  "chatDetails": {
+    "turnDetails": [
+      {
+        "latency": 12.1775482,
+        "model": "gpt-general",
+        "modelProvider": "openai (local)",
+        "usage": {
+          "inputTokenCount": 1065,
+          "outputTokenCount": 180,
+          "totalTokenCount": 1245,
+          "cachedInputTokenCount": 738,
+          "additionalCounts": {
+            "InputTokenDetails.AudioTokenCount": 0
+          }
+        },
+        "cacheKey": "BA154454C7D9CDBFD08670F0CA6BDCC9DF3F91FF9CF5E1AF206323E637DEE38DD87A64E1C60B891C93A3563F1DC9D340",
+        "cacheHit": false
+      },
+      {
+        "latency": 21.1826142,
+        "model": "gpt-general",
+        "modelProvider": "openai (local)",
+        "usage": {
+          "inputTokenCount": 998,
+          "outputTokenCount": 2,
+          "totalTokenCount": 1000,
+          "cachedInputTokenCount": 25,
+          "additionalCounts": {
+            "InputTokenDetails.AudioTokenCount": 0
+          }
+        },
+        "cacheKey": "BF2D8FDA852AB9198195336F7667568DF265F20B34738C87F1D96E18AAA64417FDF3FFEC17431508B23D3B1540416BAC",
+        "cacheHit": false
+      },
+      {
+        "latency": 31.9197707,
+        "model": "gpt-general",
+        "modelProvider": "openai (local)",
+        "usage": {
+          "inputTokenCount": 1036,
+          "outputTokenCount": 163,
+          "totalTokenCount": 1199,
+          "cachedInputTokenCount": 755,
+          "additionalCounts": {
+            "InputTokenDetails.AudioTokenCount": 0
+          }
+        },
+        "cacheKey": "EB3D9AB0B0CA463EE95594466C8C23E73BD4F71D6ABC4A96017B494B4DD95722CDAE9C59A76BB9B8BC5AE9F329C43C05",
+        "cacheHit": false
+      },
+      {
+        "latency": 41.9985785,
+        "model": "gpt-general",
+        "modelProvider": "openai (local)",
+        "usage": {
+          "inputTokenCount": 1406,
+          "outputTokenCount": 134,
+          "totalTokenCount": 1540,
+          "cachedInputTokenCount": 1079,
+          "additionalCounts": {
+            "InputTokenDetails.AudioTokenCount": 0
+          }
+        },
+        "cacheKey": "352AB981564F9228E0446ED0319CB4962DE0BD99651F6CB1DF5F0B1EFC2295A05319FE236C8F26FDA266DE6A9A6B5006",
+        "cacheHit": false
+      },
+      {
+        "latency": 56.3319656,
+        "model": "gpt-general",
+        "modelProvider": "openai (local)",
+        "usage": {
+          "inputTokenCount": 1206,
+          "outputTokenCount": 75,
+          "totalTokenCount": 1281,
+          "cachedInputTokenCount": 25,
+          "additionalCounts": {
+            "InputTokenDetails.AudioTokenCount": 0
+          }
+        },
+        "cacheKey": "17867AA229CA9D9383968172619C25B1DBEE7BB97AA030FD07E0364EA1BB0B4DBF8F9FB37D37A14B414A9D367BB389F6",
+        "cacheHit": false
+      }
+    ]
+  },
+  "formatVersion": 1
+}

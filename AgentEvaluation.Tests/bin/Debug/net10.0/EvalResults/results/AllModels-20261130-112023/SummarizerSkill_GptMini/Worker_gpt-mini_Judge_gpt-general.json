@@ -1,0 +1,123 @@
+{
+  "scenarioName": "SummarizerSkill_GptMini",
+  "iterationName": "Worker_gpt-mini_Judge_gpt-general",
+  "executionName": "AllModels-20261130-112023",
+  "creationTime": "2026-11-30T05:53:16.448939Z",
+  "messages": [
+    {
+      "role": "user",
+      "contents": [
+        {
+          "$type": "text",
+          "text": "Summarize these notes: Project Alpha sync on Nov 29. Ravi confirmed the .NET 10 API migration is complete. Priya will finish Docker deployment by Friday. Budget remains on track."
+        }
+      ]
+    }
+  ],
+  "modelResponse": {
+    "messages": [
+      {
+        "role": "assistant",
+        "contents": [
+          {
+            "$type": "text",
+            "text": "### Overview\nProject Alpha\u0027s sync meeting on November 29 confirmed the completion of the .NET 10 API migration and set a deadline for Priya to finish Docker deployment by Friday. The budget remains on track.\n\n### Key Points\n- .NET 10 API migration completed\n- Docker deployment by Friday\n- Budget remains on track\n\n### Action Items\n- Priya - Finish Docker deployment by Friday"
+          }
+        ]
+      }
+    ]
+  },
+  "evaluationResult": {
+    "metrics": {
+      "Equivalence": {
+        "$type": "numeric",
+        "value": 4,
+        "name": "Equivalence",
+        "interpretation": {
+          "rating": "good",
+          "failed": false
+        },
+        "context": {
+          "Ground Truth (Equivalence)": {
+            "name": "Ground Truth (Equivalence)",
+            "contents": [
+              {
+                "$type": "text",
+                "text": "Project Alpha status update from Nov 29: Ravi completed the .NET 10 API migration, Priya will finish Docker deployment by Friday, and the budget is on track."
+              }
+            ]
+          }
+        },
+        "metadata": {
+          "built-in-eval": "True",
+          "eval-model": "gpt-general",
+          "eval-input-tokens": "1009",
+          "eval-output-tokens": "2",
+          "eval-total-tokens": "1011",
+          "eval-duration-ms": "36210.81"
+        }
+      },
+      "Fluency": {
+        "$type": "none",
+        "name": "Fluency",
+        "diagnostics": [
+          {
+            "severity": "error",
+            "message": "System.ClientModel.ClientResultException: HTTP 500 (server_error: )\n\nContext size has been exceeded.\n   at OpenAI.ClientPipelineExtensions.ProcessMessageAsync(ClientPipeline pipeline, PipelineMessage message, RequestOptions options)\n   at OpenAI.Chat.ChatClient.CompleteChatAsync(BinaryContent content, RequestOptions options)\n   at OpenAI.Chat.ChatClient.CompleteChatAsync(IEnumerable\u00601 messages, ChatCompletionOptions options, RequestOptions requestOptions)\n   at Microsoft.Extensions.AI.OpenAIChatClient.GetResponseAsync(IEnumerable\u00601 messages, ChatOptions options, CancellationToken cancellationToken)\n   at Microsoft.Extensions.AI.CachingChatClient.GetCachedResponseAsync(IEnumerable\u00601 messages, ChatOptions options, CancellationToken cancellationToken)\n   at Microsoft.Extensions.AI.Evaluation.Utilities.TimingHelper.ExecuteWithTimingAsync[TResult](Func\u00601 operation)\n   at Microsoft.Extensions.AI.Evaluation.Quality.FluencyEvaluator.EvaluateAsync(IEnumerable\u00601 messages, ChatResponse modelResponse, ChatConfiguration chatConfiguration, IEnumerable\u00601 additionalContext, CancellationToken cancellationToken)\n   at Microsoft.Extensions.AI.Evaluation.CompositeEvaluator.\u003C\u003Ec__DisplayClass7_0.\u003C\u003CEvaluateAndStreamResultsAsync\u003Eg__EvaluateAsync|0\u003Ed.MoveNext()"
+          }
+        ]
+      },
+      "Coherence": {
+        "$type": "none",
+        "name": "Coherence",
+        "diagnostics": [
+          {
+            "severity": "error",
+            "message": "System.ClientModel.ClientResultException: HTTP 500 (server_error: )\n\nContext size has been exceeded.\n   at OpenAI.ClientPipelineExtensions.ProcessMessageAsync(ClientPipeline pipeline, PipelineMessage message, RequestOptions options)\n   at OpenAI.Chat.ChatClient.CompleteChatAsync(BinaryContent content, RequestOptions options)\n   at OpenAI.Chat.ChatClient.CompleteChatAsync(IEnumerable\u00601 messages, ChatCompletionOptions options, RequestOptions requestOptions)\n   at Microsoft.Extensions.AI.OpenAIChatClient.GetResponseAsync(IEnumerable\u00601 messages, ChatOptions options, CancellationToken cancellationToken)\n   at Microsoft.Extensions.AI.CachingChatClient.GetCachedResponseAsync(IEnumerable\u00601 messages, ChatOptions options, CancellationToken cancellationToken)\n   at Microsoft.Extensions.AI.Evaluation.Utilities.TimingHelper.ExecuteWithTimingAsync[TResult](Func\u00601 operation)\n   at Microsoft.Extensions.AI.Evaluation.Quality.CoherenceEvaluator.EvaluateAsync(IEnumerable\u00601 messages, ChatResponse modelResponse, ChatConfiguration chatConfiguration, IEnumerable\u00601 additionalContext, CancellationToken cancellationToken)\n   at Microsoft.Extensions.AI.Evaluation.CompositeEvaluator.\u003C\u003Ec__DisplayClass7_0.\u003C\u003CEvaluateAndStreamResultsAsync\u003Eg__EvaluateAsync|0\u003Ed.MoveNext()"
+          }
+        ]
+      },
+      "SkillAdherence": {
+        "$type": "none",
+        "name": "SkillAdherence",
+        "diagnostics": [
+          {
+            "severity": "error",
+            "message": "System.ClientModel.ClientResultException: HTTP 500 (server_error: )\n\nContext size has been exceeded.\n   at OpenAI.ClientPipelineExtensions.ProcessMessageAsync(ClientPipeline pipeline, PipelineMessage message, RequestOptions options)\n   at OpenAI.Chat.ChatClient.CompleteChatAsync(BinaryContent content, RequestOptions options)\n   at OpenAI.Chat.ChatClient.CompleteChatAsync(IEnumerable\u00601 messages, ChatCompletionOptions options, RequestOptions requestOptions)\n   at Microsoft.Extensions.AI.OpenAIChatClient.GetResponseAsync(IEnumerable\u00601 messages, ChatOptions options, CancellationToken cancellationToken)\n   at Microsoft.Extensions.AI.CachingChatClient.GetCachedResponseAsync(IEnumerable\u00601 messages, ChatOptions options, CancellationToken cancellationToken)\n   at Microsoft.Extensions.AI.ChatClientStructuredOutputExtensions.GetResponseAsync[T](IChatClient chatClient, IEnumerable\u00601 messages, JsonSerializerOptions serializerOptions, ChatOptions options, Nullable\u00601 useJsonSchemaResponseFormat, CancellationToken cancellationToken)\n   at AgentEvaluation.Tests.SkillAdherenceEvaluator.EvaluateAsync(IEnumerable\u00601 messages, ChatResponse modelResponse, ChatConfiguration chatConfiguration, IEnumerable\u00601 additionalContext, CancellationToken cancellationToken) in /Users/ravi.gupta/repo/AIDemo/AgentEvaluation.Tests/SkillAdherenceEvaluator.cs:line 94\n   at Microsoft.Extensions.AI.Evaluation.CompositeEvaluator.\u003C\u003Ec__DisplayClass7_0.\u003C\u003CEvaluateAndStreamResultsAsync\u003Eg__EvaluateAsync|0\u003Ed.MoveNext()"
+          }
+        ]
+      },
+      "Relevance": {
+        "$type": "none",
+        "name": "Relevance",
+        "diagnostics": [
+          {
+            "severity": "error",
+            "message": "System.ClientModel.ClientResultException: HTTP 500 (server_error: )\n\nContext size has been exceeded.\n   at OpenAI.ClientPipelineExtensions.ProcessMessageAsync(ClientPipeline pipeline, PipelineMessage message, RequestOptions options)\n   at OpenAI.Chat.ChatClient.CompleteChatAsync(BinaryContent content, RequestOptions options)\n   at OpenAI.Chat.ChatClient.CompleteChatAsync(IEnumerable\u00601 messages, ChatCompletionOptions options, RequestOptions requestOptions)\n   at Microsoft.Extensions.AI.OpenAIChatClient.GetResponseAsync(IEnumerable\u00601 messages, ChatOptions options, CancellationToken cancellationToken)\n   at Microsoft.Extensions.AI.CachingChatClient.GetCachedResponseAsync(IEnumerable\u00601 messages, ChatOptions options, CancellationToken cancellationToken)\n   at Microsoft.Extensions.AI.Evaluation.Utilities.TimingHelper.ExecuteWithTimingAsync[TResult](Func\u00601 operation)\n   at Microsoft.Extensions.AI.Evaluation.Quality.RelevanceEvaluator.EvaluateAsync(IEnumerable\u00601 messages, ChatResponse modelResponse, ChatConfiguration chatConfiguration, IEnumerable\u00601 additionalContext, CancellationToken cancellationToken)\n   at Microsoft.Extensions.AI.Evaluation.CompositeEvaluator.\u003C\u003Ec__DisplayClass7_0.\u003C\u003CEvaluateAndStreamResultsAsync\u003Eg__EvaluateAsync|0\u003Ed.MoveNext()"
+          }
+        ]
+      }
+    }
+  },
+  "chatDetails": {
+    "turnDetails": [
+      {
+        "latency": 36.210053,
+        "model": "gpt-general",
+        "modelProvider": "openai (local)",
+        "usage": {
+          "inputTokenCount": 1009,
+          "outputTokenCount": 2,
+          "totalTokenCount": 1011,
+          "cachedInputTokenCount": 0,
+          "additionalCounts": {
+            "InputTokenDetails.AudioTokenCount": 0
+          }
+        },
+        "cacheKey": "1F6DBA3DBDC7C5D71E5F058DB60A8E16FED61E52F444ECF459231228688E52A1BE78F8B9B7397B04B147712CB9A206BF",
+        "cacheHit": false
+      }
+    ]
+  },
+  "formatVersion": 1
+}

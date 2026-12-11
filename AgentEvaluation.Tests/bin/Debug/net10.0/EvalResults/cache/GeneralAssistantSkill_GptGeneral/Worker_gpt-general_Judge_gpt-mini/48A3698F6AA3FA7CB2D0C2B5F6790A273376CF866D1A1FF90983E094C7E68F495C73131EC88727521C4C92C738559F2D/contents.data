@@ -1,0 +1,28 @@
+{
+  "messages": [
+    {
+      "createdAt": "2026-11-30T06:46:07+00:00",
+      "role": "assistant",
+      "contents": [
+        {
+          "$type": "text",
+          "text": "<S2>2</S2>, <S1>Let's think step by step: \n1. The response provides a structured agenda for a 30-minute sprint retrospective for a 5-person engineering team.\n2. The agenda includes all the necessary components such as introduction, what went well, what didn't go well, root cause analysis, action items, and wrap-up.\n3. The response is coherent as it logically presents the agenda with clear connections between the different sections.\n4. The response is well-organized with appropriate transitions between the different topics.\n5. The response is concise and to the point, providing a clear and easy-to-follow agenda.</S1>, <S2>2</S2>"
+        }
+      ],
+      "messageId": "chatcmpl-R3BnbmrjYNwqvMKXpRqkaF14GTMwbnxY"
+    }
+  ],
+  "responseId": "chatcmpl-R3BnbmrjYNwqvMKXpRqkaF14GTMwbnxY",
+  "modelId": "gpt-mini",
+  "createdAt": "2026-11-30T06:46:07+00:00",
+  "finishReason": "stop",
+  "usage": {
+    "inputTokenCount": 1765,
+    "outputTokenCount": 147,
+    "totalTokenCount": 1912,
+    "cachedInputTokenCount": 77,
+    "additionalCounts": {
+      "InputTokenDetails.AudioTokenCount": 0
+    }
+  }
+}

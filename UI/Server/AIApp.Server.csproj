@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.Agents.AI" Version="1.28.0"/>
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.15"/>
+        <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="11.0.1"/>
+        <ProjectReference Include="../Client/AIApp.Client.csproj"/>
+        <ProjectReference Include="../../Business/AIApp.Business.csproj"/>
+        <ProjectReference Include="../../Shared/AIApp.Shared.csproj"/>
+        <Content Include="AI/Skills/**/*"
+                 CopyToOutputDirectory="PreserveNewest"/>
+    </ItemGroup>
+
+</Project>

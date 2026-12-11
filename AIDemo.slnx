@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="Shared/AIApp.Shared.csproj" />
+  <Project Path="AgentEvaluation.Tests\AgentEvaluation.Tests.csproj" />
+  <Project Path="Business/AIApp.Business.csproj" />
+  <Project Path="Tests/AIApp.Business.Tests/AIApp.Business.Tests.csproj" />
+  <Folder Name="/UI/">
+    <Project Path="UI/Server/AIApp.Server.csproj" />
+    <Project Path="UI/Client/AIApp.Client.csproj" />
+  </Folder>
+</Solution>

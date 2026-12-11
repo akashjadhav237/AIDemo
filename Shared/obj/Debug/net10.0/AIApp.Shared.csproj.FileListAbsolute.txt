@@ -1,0 +1,11 @@
+/Users/ravi.gupta/repo/AIDemo/Shared/bin/Debug/net10.0/AIApp.Shared.deps.json
+/Users/ravi.gupta/repo/AIDemo/Shared/bin/Debug/net10.0/AIApp.Shared.dll
+/Users/ravi.gupta/repo/AIDemo/Shared/bin/Debug/net10.0/AIApp.Shared.pdb
+/Users/ravi.gupta/repo/AIDemo/Shared/obj/Debug/net10.0/AIApp.Shared.GeneratedMSBuildEditorConfig.editorconfig
+/Users/ravi.gupta/repo/AIDemo/Shared/obj/Debug/net10.0/AIApp.Shared.AssemblyInfoInputs.cache
+/Users/ravi.gupta/repo/AIDemo/Shared/obj/Debug/net10.0/AIApp.Shared.AssemblyInfo.cs
+/Users/ravi.gupta/repo/AIDemo/Shared/obj/Debug/net10.0/AIApp.Shared.csproj.CoreCompileInputs.cache
+/Users/ravi.gupta/repo/AIDemo/Shared/obj/Debug/net10.0/AIApp.Shared.dll
+/Users/ravi.gupta/repo/AIDemo/Shared/obj/Debug/net10.0/refint/AIApp.Shared.dll
+/Users/ravi.gupta/repo/AIDemo/Shared/obj/Debug/net10.0/AIApp.Shared.pdb
+/Users/ravi.gupta/repo/AIDemo/Shared/obj/Debug/net10.0/ref/AIApp.Shared.dll

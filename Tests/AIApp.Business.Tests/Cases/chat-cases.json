@@ -1,0 +1,14 @@
+[
+  {
+    "Name": "C# even-number method",
+    "Prompt": "Write a concise C# method named IsEven that accepts an int and returns true when it is even and false when it is odd.",
+    "ExpectedAnswer": "public static bool IsEven(int value) => value % 2 == 0;",
+    "ExpectedModel": null
+  },
+  {
+    "Name": "Exercise and heart health",
+    "Prompt": "In two or three sentences, explain how regular exercise benefits the heart.",
+    "ExpectedAnswer": "Regular exercise strengthens the heart so it can pump blood more efficiently. It can improve circulation and help lower blood pressure and resting heart rate.",
+    "ExpectedModel": null
+  }
+]

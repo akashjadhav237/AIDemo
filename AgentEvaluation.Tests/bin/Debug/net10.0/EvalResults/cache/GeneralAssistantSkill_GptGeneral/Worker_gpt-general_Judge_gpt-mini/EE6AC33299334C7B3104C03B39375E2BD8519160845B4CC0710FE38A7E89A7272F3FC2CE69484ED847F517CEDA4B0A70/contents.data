@@ -1,0 +1,28 @@
+{
+  "messages": [
+    {
+      "createdAt": "2026-11-30T06:45:44+00:00",
+      "role": "assistant",
+      "contents": [
+        {
+          "$type": "text",
+          "text": "<S2>2</S2>\n<S1>Let's think step by step: The response provides a clear and concise agenda for a 30-minute sprint retrospective. It includes all the necessary components such as introduction, ground rules, what went well, what didn't go well, root cause analysis, action items, and wrap-up. The response is well-articulated with good control of grammar and a varied vocabulary. The sentences are complex and well-structured, demonstrating coherence and cohesion. The response is easy to understand with minimal effort, and there are no grammatical errors. The response is also engaging and provides a logical flow of ideas. Therefore, the response should be rated as [Fluency: 3] (Competent Fluency).</S1>"
+        }
+      ],
+      "messageId": "chatcmpl-GtBpsMoDNVDoG3reTcDGEynJpeH3Qa5c"
+    }
+  ],
+  "responseId": "chatcmpl-GtBpsMoDNVDoG3reTcDGEynJpeH3Qa5c",
+  "modelId": "gpt-mini",
+  "createdAt": "2026-11-30T06:45:44+00:00",
+  "finishReason": "stop",
+  "usage": {
+    "inputTokenCount": 1406,
+    "outputTokenCount": 157,
+    "totalTokenCount": 1563,
+    "cachedInputTokenCount": 3,
+    "additionalCounts": {
+      "InputTokenDetails.AudioTokenCount": 0
+    }
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "scenarioName": "SummarizerSkill_GptMini",
+  "iterationName": "Worker_gpt-mini_Judge_gpt-general",
+  "executionName": "AllModels-20261130-121036",
+  "creationTime": "2026-11-30T06:41:49.174795Z",
+  "messages": [
+    {
+      "role": "user",
+      "contents": [
+        {
+          "$type": "text",
+          "text": "Summarize these notes: Project Alpha sync on Nov 29. Ravi confirmed the .NET 10 API migration is complete. Priya will finish Docker deployment by Friday. Budget remains on track."
+        }
+      ]
+    }
+  ],
+  "modelResponse": {
+    "messages": [
+      {
+        "role": "assistant",
+        "contents": [
+          {
+            "$type": "text",
+            "text": "### Overview\nProject Alpha\u0027s sync meeting on November 29 confirmed the completion of the .NET 10 API migration and set a deadline for Priya to finish Docker deployment by Friday. The budget remains on track.\n\n### Key Points\n- .NET 10 API migration completed\n- Docker deployment by Friday\n- Budget remains on track\n\n### Action Items\n- Priya - Docker deployment"
+          }
+        ]
+      }
+    ]
+  },
+  "evaluationResult": {
+    "metrics": {
+      "Equivalence": {
+        "$type": "numeric",
+        "value": 4,
+        "name": "Equivalence",
+        "interpretation": {
+          "rating": "good",
+          "failed": false
+        },
+        "context": {
+          "Ground Truth (Equivalence)": {
+            "name": "Ground Truth (Equivalence)",
+            "contents": [
+              {
+                "$type": "text",
+                "text": "Project Alpha status update from Nov 29: Ravi completed the .NET 10 API migration, Priya will finish Docker deployment by Friday, and the budget is on track."
+              }
+            ]
+          }
+        },
+        "metadata": {
+          "built-in-eval": "True",
+          "eval-model": "gpt-general",
+          "eval-input-tokens": "1006",
+          "eval-output-tokens": "2",
+          "eval-total-tokens": "1008",
+          "eval-duration-ms": "11.40"
+        }
+      },
+      "SkillAdherence": {
+        "$type": "numeric",
+        "value": 3,
+        "name": "SkillAdherence",
+        "reason": "The agent partially followed the rules and formatting, but made some minor errors. Specifically, the agent did not use the exact markdown headings as required, and the \u0027Key Points\u0027 section was not formatted correctly. However, the agent did not invent facts, dates, or names not present in the source text, and explicitly wrote \u0027- None\u0027 under Action Items when no action items were mentioned in the text.",
+        "interpretation": {
+          "rating": "unacceptable",
+          "failed": true,
+          "reason": "The agent partially followed the rules and formatting, but made some minor errors. Specifically, the agent did not use the exact markdown headings as required, and the \u0027Key Points\u0027 section was not formatted correctly. However, the agent did not invent facts, dates, or names not present in the source text, and explicitly wrote \u0027- None\u0027 under Action Items when no action items were mentioned in the text."
+        }
+      },
+      "Relevance": {
+        "$type": "numeric",
+        "name": "Relevance",
+        "reason": "Explanation:",
+        "interpretation": {
+          "rating": "inconclusive",
+          "failed": true,
+          "reason": "Relevance has no score."
+        },
+        "diagnostics": [
+          {
+            "severity": "informational",
+            "message": "Model\u0027s evaluation chain of thought: Let\u0027s think step by step:"
+          },
+          {
+            "severity": "error",
+            "message": "Failed to parse numeric score for \u0027Relevance\u0027 from the following text:\r\nScore: 4"
+          }
+        ],
+        "metadata": {
+          "built-in-eval": "True",
+          "eval-model": "gpt-general",
+          "eval-input-tokens": "1064",
+          "eval-output-tokens": "156",
+          "eval-total-tokens": "1220",
+          "eval-duration-ms": "29823.02"
+        }
+      },
+      "Fluency": {
+        "$type": "numeric",
+        "value": 4,
+        "name": "Fluency",
+        "reason": "Explanation",
+        "interpretation": {
+          "rating": "good",
+          "failed": false
+        },
+        "diagnostics": [
+          {
+            "severity": "informational",
+            "message": "Model\u0027s evaluation chain of thought: Let\u0027s think step by step:"
+          }
+        ],
+        "metadata": {
+          "built-in-eval": "True",
+          "eval-model": "gpt-general",
+          "eval-input-tokens": "1028",
+          "eval-output-tokens": "183",
+          "eval-total-tokens": "1211",
+          "eval-duration-ms": "46702.89"
+        }
+      },
+      "Coherence": {
+        "$type": "numeric",
+        "value": 4,
+        "name": "Coherence",
+        "reason": "Explanation",
+        "interpretation": {
+          "rating": "good",
+          "failed": false
+        },
+        "diagnostics": [
+          {
+            "severity": "informational",
+            "message": "Model\u0027s evaluation chain of thought: Let\u0027s think step by step:"
+          }
+        ],
+        "metadata": {
+          "built-in-eval": "True",
+          "eval-model": "gpt-general",
+          "eval-input-tokens": "1405",
+          "eval-output-tokens": "185",
+          "eval-total-tokens": "1590",
+          "eval-duration-ms": "72821.85"
+        }
+      }
+    }
+  },
+  "chatDetails": {
+    "turnDetails": [
+      {
+        "latency": 0.0107544,
+        "model": "gpt-general",
+        "modelProvider": "openai (local)",
+        "usage": {
+          "inputTokenCount": 1006,
+          "outputTokenCount": 2,
+          "totalTokenCount": 1008,
+          "cachedInputTokenCount": 0,
+          "additionalCounts": {
+            "InputTokenDetails.AudioTokenCount": 0
+          }
+        },
+        "cacheKey": "69BA4B5B061BBD0CAA30582A85B048E13F0D2C1B561EB3C0E60D8D0B631CB1E13B5A26BC284C6AF25FD198A715659B44",
+        "cacheHit": true
+      },
+      {
+        "latency": 13.7626508,
+        "model": "gpt-general",
+        "modelProvider": "openai (local)",
+        "usage": {
+          "inputTokenCount": 426,
+          "outputTokenCount": 107,
+          "totalTokenCount": 533,
+          "cachedInputTokenCount": 0,
+          "additionalCounts": {
+            "InputTokenDetails.AudioTokenCount": 0
+          }
+        },
+        "cacheKey": "9A2283E9389681B6991227190156C4D6D82E35509358C8A2E02747C67F3A4BFD785252CD4BCA790BF2010D363B717E9D",
+        "cacheHit": false
+      },
+      {
+        "latency": 29.8227093,
+        "model": "gpt-general",
+        "modelProvider": "openai (local)",
+        "usage": {
+          "inputTokenCount": 1064,
+          "outputTokenCount": 156,
+          "totalTokenCount": 1220,
+          "cachedInputTokenCount": 25,
+          "additionalCounts": {
+            "InputTokenDetails.AudioTokenCount": 0
+          }
+        },
+        "cacheKey": "EF10B4F890195C107577FFC87C2938F29562FFBED4EE2AFCF7D8AE0E35F0D265F9E2CB6F2792C6EA03F45D207CAEB3B3",
+        "cacheHit": false
+      },
+      {
+        "latency": 46.7026692,
+        "model": "gpt-general",
+        "modelProvider": "openai (local)",
+        "usage": {
+          "inputTokenCount": 1028,
+          "outputTokenCount": 183,
+          "totalTokenCount": 1211,
+          "cachedInputTokenCount": 98,
+          "additionalCounts": {
+            "InputTokenDetails.AudioTokenCount": 0
+          }
+        },
+        "cacheKey": "76E5CC1A80A7F42BD6656807B58B61FB70157BEF1EE47AF0A444DF3F156948347125DE3C98AAF530BAEAC42CD893C5F2",
+        "cacheHit": false
+      },
+      {
+        "latency": 72.7583462,
+        "model": "gpt-general",
+        "modelProvider": "openai (local)",
+        "usage": {
+          "inputTokenCount": 1405,
+          "outputTokenCount": 185,
+          "totalTokenCount": 1590,
+          "cachedInputTokenCount": 99,
+          "additionalCounts": {
+            "InputTokenDetails.AudioTokenCount": 0
+          }
+        },
+        "cacheKey": "275B131D80560AFEE16D81CFD478BB9F4D0C321A8F4F6188CBF0971FCEDBC97CA51BC7677D97A8C36649B7F250888393",
+        "cacheHit": false
+      }
+    ]
+  },
+  "formatVersion": 1
+}

@@ -1,0 +1,28 @@
+{
+  "messages": [
+    {
+      "createdAt": "2026-11-30T06:42:31+00:00",
+      "role": "assistant",
+      "contents": [
+        {
+          "$type": "text",
+          "text": "<S0>Let's think step by step:</S0>\n\nTo assess the coherence of the response, I will analyze the provided data. The response is a manual extraction of information from a text, which is a clear and logical process. The client name, invoice number, date, and amount are all extracted and presented in a straightforward manner.\n\n<S1>Explanation:</S1>\n\nThe response demonstrates a clear and logical flow of ideas, with each piece of information presented in a straightforward and easy-to-understand manner. The use of a step-by-step extraction process also adds to the coherence of the response.\n\n<S2>Score: 5</S2>"
+        }
+      ],
+      "messageId": "chatcmpl-XAQ4JIWxbAcSCTPOicN2dvj25kfemNTf"
+    }
+  ],
+  "responseId": "chatcmpl-XAQ4JIWxbAcSCTPOicN2dvj25kfemNTf",
+  "modelId": "gpt-general",
+  "createdAt": "2026-11-30T06:42:31+00:00",
+  "finishReason": "stop",
+  "usage": {
+    "inputTokenCount": 1406,
+    "outputTokenCount": 134,
+    "totalTokenCount": 1540,
+    "cachedInputTokenCount": 1079,
+    "additionalCounts": {
+      "InputTokenDetails.AudioTokenCount": 0
+    }
+  }
+}

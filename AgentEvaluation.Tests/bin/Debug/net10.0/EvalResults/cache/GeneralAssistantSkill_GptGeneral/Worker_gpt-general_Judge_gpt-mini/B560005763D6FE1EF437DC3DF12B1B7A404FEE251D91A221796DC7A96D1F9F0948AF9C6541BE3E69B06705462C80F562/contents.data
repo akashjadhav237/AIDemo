@@ -1,0 +1,28 @@
+{
+  "messages": [
+    {
+      "createdAt": "2026-11-30T06:45:25+00:00",
+      "role": "assistant",
+      "contents": [
+        {
+          "$type": "text",
+          "text": "{\n  \"score\": 5,\n  \"passed\": true,\n  \"reason\": \"The response strictly adheres to the guidelines provided in the SKILL.md document. It includes all required elements such as an introduction, ground rules, and a structured agenda with timeboxes. The response is clear, concise, and follows the format specified. The content is appropriate and helpful for a 5-person engineering team conducting a sprint retrospective.\"\n}"
+        }
+      ],
+      "messageId": "chatcmpl-21BgNYYNaWiqx61GGvRVND8uTOCQMxTJ"
+    }
+  ],
+  "responseId": "chatcmpl-21BgNYYNaWiqx61GGvRVND8uTOCQMxTJ",
+  "modelId": "gpt-mini",
+  "createdAt": "2026-11-30T06:45:25+00:00",
+  "finishReason": "stop",
+  "usage": {
+    "inputTokenCount": 670,
+    "outputTokenCount": 95,
+    "totalTokenCount": 765,
+    "cachedInputTokenCount": 3,
+    "additionalCounts": {
+      "InputTokenDetails.AudioTokenCount": 0
+    }
+  }
+}
